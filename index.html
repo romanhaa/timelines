@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline Visualization</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Timeline Visualization</h1>
+            <p class="subtitle">Interactive timeline stack showing chronological data</p>
+        </header>
+
+        <div class="controls">
+            <label for="dataFile">Load Data File:</label>
+            <input type="file" id="dataFile" accept=".csv" />
+            <button id="loadSample">Load Sample Data</button>
+            <div class="control-group">
+                <label for="stackEntries">
+                    <input type="checkbox" id="stackEntries" />
+                    Stack overlapping entries
+                </label>
+            </div>
+        </div>
+
+        <div id="timelineContainer"></div>
+
+        <div id="tooltip" class="tooltip"></div>
+    </div>
+
+    <script src="timeline.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,249 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 1.1em;
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.control-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-weight: normal;
+    color: #555;
+}
+
+.control-group input[type="checkbox"] {
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+}
+
+.controls label {
+    font-weight: 600;
+    color: #555;
+}
+
+.controls input[type="file"] {
+    padding: 8px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    background: white;
+}
+
+.controls button {
+    padding: 10px 20px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.controls button:hover {
+    background: #5568d3;
+}
+
+#timelineContainer {
+    position: relative;
+    min-height: 400px;
+}
+
+.timeline-track {
+    position: relative;
+}
+
+.timeline-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px 0;
+}
+
+.timeline-category {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #333;
+    margin-right: 15px;
+    margin-bottom: 5px;
+    min-width: 150px;
+}
+
+
+.timeline-entry {
+    position: absolute;
+    height: 35px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    color: black;
+    font-weight: 600;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    overflow: visible;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.timeline-entry:hover {
+    opacity: 0.85;
+    z-index: 10;
+}
+
+.tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 1000;
+    max-width: 300px;
+    visibility: hidden;
+}
+
+.tooltip.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.tooltip-title {
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 1.1em;
+}
+
+.tooltip-date {
+    color: #ccc;
+    font-size: 0.85em;
+    margin-bottom: 6px;
+}
+
+.tooltip-duration {
+    color: #bbb;
+    font-size: 0.85em;
+    margin-bottom: 8px;
+    font-style: italic;
+}
+
+.tooltip-description {
+    color: #e0e0e0;
+    line-height: 1.4;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+}
+
+.empty-state h2 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.timeline-axis {
+    position: relative;
+    min-height: 60px;
+    margin-top: 10px;
+    border-top: 2px solid #ccc;
+    background: #fafafa;
+    overflow: visible;
+    padding-bottom: 10px;
+}
+
+.timeline-axis::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, #667eea, #764ba2);
+}
+
+.year-marker {
+    position: absolute;
+    top: -25px;
+    font-size: 0.75em;
+    color: #999;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    z-index: 10;
+    line-height: 1.2;
+    padding: 3px 5px;
+    border-radius: 2px;
+}
+
+.year-marker::after {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 12px;
+    background: #ccc;
+    z-index: 1;
+}
+
